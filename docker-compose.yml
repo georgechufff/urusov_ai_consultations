@@ -11,7 +11,6 @@ services:
     build: urusov/
     volumes:
       - ./urusov/:/usr/src/urusov/
-      - model_cache:/root/.cache/huggingface
       - sparse_cache:/var/cache/fastembed
     environment:
       QDRANT_PATH: ""
@@ -19,7 +18,8 @@ services:
     env_file:
       - .env
     depends_on:
-      - qdrant
+      qdrant:
+        condition: service_started
 
   open-webui:
     image: ghcr.io/open-webui/open-webui:v0.13.5
@@ -45,6 +45,5 @@ services:
       - urusov
 
 volumes:
-  model_cache:
   sparse_cache:
   open_webui_data:

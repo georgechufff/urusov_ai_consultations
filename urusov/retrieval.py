@@ -28,7 +28,7 @@ class HybridRetriever:
                 "Индекс недоступен. Создайте его командой python -m urusov.db_creating."
             )
 
-        dense = config.encode_dense(query, query=True).tolist()
+        (dense,) = config.encode_dense([query])
         sparse = self.sparse_vector(next(config.sparse_encoder.query_embed(query)))
         prefetch = [
             models.Prefetch(query=dense, using=self.dense_field, limit=config.candidate_limit)

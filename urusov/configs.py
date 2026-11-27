@@ -23,11 +23,9 @@ class Config:
         self.model_id = "urusov"
         self.main_model = os.getenv("MAIN_MODEL", "openai/gpt-4o-mini")
         self.dense_model = os.getenv("DENSE_MODEL", "BAAI/bge-m3")
+        self.dense_base_url = os.getenv("DENSE_BASE_URL") or "http://127.0.0.1:8000/v1"
         self.sparse_model = os.getenv("SPARSE_MODEL", "Qdrant/bm25")
         self.bm25_language = os.getenv("BM25_LANGUAGE", "russian")
-        self.dense_device = os.getenv("DENSE_DEVICE") or None
-        self.dense_query_prompt = os.getenv("DENSE_QUERY_PROMPT") or None
-        self.dense_document_prompt = os.getenv("DENSE_DOCUMENT_PROMPT") or None
         self.base_url = os.getenv("BASE_URL")
         self.api_key = os.getenv("API_KEY") or os.getenv("OPENAI_API_KEY")
         self.qdrant_url = os.getenv("QDRANT_URL", "http://localhost:6333")
@@ -37,27 +35,29 @@ class Config:
 
     @property
     def index_alias(self):
+        # Keep the existing vLLM index alias compatible.
         settings = (
             1,
             self.dense_model,
-            self.dense_document_prompt,
+            None,
             self.sparse_model,
             self.bm25_language,
             self.chunk_size,
             self.chunk_overlap,
+            "remote",
         )
         key = hashlib.sha256(repr(settings).encode()).hexdigest()[:16]
         return f"{self.collection}_{key}"
 
+    def encode_dense(self, texts: list[str]) -> list[list[float]]:
+        response = self.dense_client.embeddings.create(model=self.dense_model, input=texts)
+        return [item.embedding for item in sorted(response.data, key=lambda item: item.index)]
+
     @cached_property
-    def dense_encoder(self):
-        from sentence_transformers import SentenceTransformer
+    def dense_client(self):
+        from openai import OpenAI
 
-        return SentenceTransformer(self.dense_model, device=self.dense_device)
-
-    def encode_dense(self, texts, *, query: bool = False):
-        prompt = self.dense_query_prompt if query else self.dense_document_prompt
-        return self.dense_encoder.encode(texts, normalize_embeddings=True, prompt_name=prompt)
+        return OpenAI(base_url=self.dense_base_url, api_key="urusov-internal", timeout=60.0)
 
     @cached_property
     def sparse_encoder(self):

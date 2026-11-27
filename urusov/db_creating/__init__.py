@@ -68,7 +68,7 @@ class IndexBuilder:
                         models.PointStruct(
                             id=count + offset,
                             vector={
-                                HybridRetriever.dense_field: vector.tolist(),
+                                HybridRetriever.dense_field: vector,
                                 HybridRetriever.sparse_field: HybridRetriever.sparse_vector(terms),
                             },
                             payload=payload,

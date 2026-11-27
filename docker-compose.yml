@@ -1,6 +1,6 @@
 services:
   qdrant:
-    image: qdrant/qdrant:latest
+    image: qdrant/qdrant:v1.20.2
     ports:
       - "127.0.0.1:6333:6333"
     volumes:
@@ -13,6 +13,8 @@ services:
       - ./urusov/:/usr/src/urusov/
       - sparse_cache:/var/cache/fastembed
     environment:
+      DENSE_BASE_URL: http://embeddings:8000/v1
+      DENSE_MODEL: BAAI/bge-m3
       QDRANT_PATH: ""
       FASTEMBED_CACHE_PATH: /var/cache/fastembed
     env_file:
@@ -20,6 +22,36 @@ services:
     depends_on:
       qdrant:
         condition: service_started
+      embeddings:
+        condition: service_healthy
+
+  embeddings:
+    image: vllm/vllm-openai:v0.20.0
+    command:
+      - --model
+      - BAAI/bge-m3
+      - --runner
+      - pooling
+      - --hf-overrides
+      - '{"architectures": ["BgeM3EmbeddingModel"]}'
+      - --pooler-config
+      - '{"task": "embed", "seq_pooling_type": "CLS", "use_activation": true}'
+    shm_size: 1gb
+    volumes:
+      - embedding_model_cache:/root/.cache/huggingface
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10m
 
   open-webui:
     image: ghcr.io/open-webui/open-webui:v0.13.5
@@ -47,3 +79,4 @@ services:
 volumes:
   sparse_cache:
   open_webui_data:
+  embedding_model_cache:

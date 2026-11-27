@@ -38,11 +38,16 @@ class IndexBuilder:
             if not batch:
                 raise ValueError("The corpus contains no text to index.")
 
-            dense = config.dense_encoder
-            sparse = config.sparse_encoder
-            dimension = dense.get_sentence_embedding_dimension()
+            texts = [payload["page_content"] for payload in batch]
+            dense_vectors = config.encode_dense(texts)
+            if len(dense_vectors) != len(batch):
+                raise ValueError(
+                    "The dense embedding service returned an unexpected number of vectors."
+                )
+            dimension = len(dense_vectors[0]) if dense_vectors else 0
             if not dimension:
-                raise ValueError("The dense model did not report its embedding dimension.")
+                raise ValueError("The dense embedding service returned empty vectors.")
+            sparse = config.sparse_encoder
             client = config.qdrant
             if not client.create_collection(
                 collection_name=collection,
@@ -63,7 +68,6 @@ class IndexBuilder:
             try:
                 while batch:
                     texts = [payload["page_content"] for payload in batch]
-                    vectors = config.encode_dense(texts)
                     points = [
                         models.PointStruct(
                             id=count + offset,
@@ -74,7 +78,7 @@ class IndexBuilder:
                             payload=payload,
                         )
                         for offset, (payload, vector, terms) in enumerate(
-                            zip(batch, vectors, sparse.embed(texts), strict=True)
+                            zip(batch, dense_vectors, sparse.embed(texts), strict=True)
                         )
                     ]
                     result = client.upsert(collection_name=collection, points=points, wait=True)
@@ -84,6 +88,9 @@ class IndexBuilder:
                         )
                     count += len(points)
                     batch = list(islice(chunks, config.batch_size))
+                    if batch:
+                        texts = [payload["page_content"] for payload in batch]
+                        dense_vectors = config.encode_dense(texts)
             except Exception:
                 client.delete_collection(collection)
                 raise

@@ -1,0 +1,50 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "127.0.0.1:6333:6333"
+    volumes:
+      - ./qdrant_data:/qdrant/storage
+
+  urusov:
+    image: georgechufff/urusov:latest
+    build: urusov/
+    volumes:
+      - ./urusov/:/usr/src/urusov/
+      - model_cache:/root/.cache/huggingface
+      - sparse_cache:/var/cache/fastembed
+    environment:
+      QDRANT_PATH: ""
+      FASTEMBED_CACHE_PATH: /var/cache/fastembed
+    env_file:
+      - .env
+    depends_on:
+      - qdrant
+
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:v0.13.5
+    ports:
+      - "127.0.0.1:7860:8080"
+    volumes:
+      - open_webui_data:/app/backend/data
+    environment:
+      ENABLE_OLLAMA_API: "false"
+      OPENAI_API_BASE_URL: http://urusov:7860/v1
+      OPENAI_API_KEY: urusov-internal
+      DEFAULT_MODELS: urusov
+      ENABLE_TITLE_GENERATION: "false"
+      ENABLE_TAGS_GENERATION: "false"
+      ENABLE_FOLLOW_UP_GENERATION: "false"
+      ENABLE_RETRIEVAL_QUERY_GENERATION: "false"
+      ENABLE_AUTOCOMPLETE_GENERATION: "false"
+      BYPASS_EMBEDDING_AND_RETRIEVAL: "true"
+      RAG_SYSTEM_CONTEXT: "true"
+      RAG_TEMPLATE: "{{CONTEXT}}"
+      RAG_FILE_MAX_SIZE: "20"
+    depends_on:
+      - urusov
+
+volumes:
+  model_cache:
+  sparse_cache:
+  open_webui_data:

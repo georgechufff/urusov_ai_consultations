@@ -1,0 +1,3 @@
+-r urusov/requirements.txt
+pre-commit
+ruff==0.14.5

@@ -1,0 +1,21 @@
+[tool.ruff]
+target-version = "py311"
+lint.select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "UP",  # pyupgrade
+]
+
+# Игнорировать определенные правила
+lint.ignore = ["E501"]  # line too long
+
+# Максимальная длина строки
+line-length = 100
+
+# Автофикс
+lint.fixable = ["A", "B", "C", "D", "E", "F", "G", "I", "N", "Q", "S", "T", "U", "W"]
+lint.unfixable = []

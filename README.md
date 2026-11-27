@@ -1,2 +1,143 @@
-# urusov_ai_consultations
-ИИ-консультант по юридическим вопросам "Urusov"
+# Домашние задания по ML Sys Design 
+
+Автор: Чуфистов Георгий (@asitcomes), студент 1-ого курса AI Talent Hub
+
+# Тема проекта
+
+Интеллектуальный помощник по юридическим вопросам LAIWS (от англ. Law AI Wide Search). 
+
+# Бизнес-цель
+
+Создать автоматизиированную систему, способную проводить юридические консультации в любое время суток, что позволит:
+- Обеспечить доступ к юридической информации 24/7
+- Снизить затраты на содержание штата консультантов
+- Повысить скорость получения ответов на типовые вопросы
+
+# Структура проекта
+
+```
+chufistov_ml_sys_hws/
+├── .gitignore                     # Git конфигурация
+├── .pre-commit-config.yaml        # Pre-commit hooks конфигурация
+├── docs/                          # Документация проекта
+│   └── ml_system_design_doc.md    
+├── pyproject.toml                 # Конфигурация проекта
+└── requirements.txt               # Зависимости Python
+```
+
+# Как запустить проект
+
+## Требования
+
+- Python 3.11 или выше
+
+## Пошаговые инструкции
+
+### 1. Клонирование репозитория
+
+```bash
+git clone https://github.com/georgechufff/chufistov_ml_sys_hws.git
+cd chufistov_ml_sys_hws
+```
+
+### 2. Создание виртуального окружения
+
+```bash
+python -m venv .venv
+```
+
+Активация окружения:
+- **Windows (PowerShell):**
+  ```powershell
+  .venv\Scripts\Activate.ps1
+  ```
+- **Windows (Command Prompt):**
+  ```cmd
+  .venv\Scripts\activate.bat
+  ```
+- **macOS/Linux:**
+  ```bash
+  source .venv/bin/activate
+  ```
+
+### 3. Установка зависимостей
+
+```bash
+pip install uv
+uv pip install -r requirements.txt
+```
+
+Этот файл устанавливает зависимости LAIWS и инструменты разработки. Для установки только приложения используйте `urusov/requirements.txt`.
+
+### 4. Настройка pre-commit hooks
+
+```bash
+pre-commit install
+```
+
+Это автоматически будет запускать проверки кода перед каждым коммитом.
+
+### 5. Запуск проверок кода
+
+```bash
+ruff check .
+ruff format .
+```
+
+### 6. Запуск LAIWS с Open WebUI
+
+Скопируйте `.env.example` в `.env` и задайте `BASE_URL` и `API_KEY` для OpenAI-совместимого провайдера. Подготовьте CSV в UTF-8 с колонками `content` (текст документа) и `metadata` (название, реквизиты или ссылка). По умолчанию используется `urusov/db_creating/all_legal_documents.csv`. Корпус нужно предоставить отдельно.
+
+```bash
+docker compose run --rm --build urusov python -m urusov.db_creating
+docker compose up -d --build
+```
+
+Откройте [Open WebUI](http://localhost:7860), создайте локальную учётную запись администратора при первом запуске и выберите модель `urusov`. История чатов сохраняется в томе `open_webui_data`. Для другого CSV передайте путь относительно контейнера, например `python -m urusov.db_creating urusov/db_creating/custom.csv`.
+
+Для уже запущенного Open WebUI на той же сети Docker добавьте OpenAI-совместимое подключение `http://urusov:7860/v1` в **Admin Settings → Connections**. Для передачи текста вложений задайте `RAG_SYSTEM_CONTEXT=true` в окружении Open WebUI и включите **Bypass Embedding and Retrieval** в **Admin Settings → Documents**. Используйте шаблон RAG `{{CONTEXT}}`. [Документация Open WebUI](https://docs.openwebui.com/getting-started/quick-start/connect-a-provider/starting-with-openai-compatible/)
+
+Вложения обрабатывает Open WebUI и передаёт извлечённый текст в LAIWS. LAIWS использует до 16 000 символов этого текста на запрос.
+
+В `urusov/configs.py` класс `Config` задаёт модели и параметры поиска. По умолчанию поиск сочетает BM25 для русского языка и плотные векторы BGE-M3 с объединением рангов через RRF. После изменения `DENSE_MODEL`, `SPARSE_MODEL` или `BM25_LANGUAGE` повторно запустите индексацию. Сборка публикует индекс после загрузки всех фрагментов. Предыдущие коллекции остаются в Qdrant и занимают место.
+
+Файл `docker-compose.yml` запускает vLLM на одной NVIDIA GPU. Docker должен иметь доступ к GPU. При первом запуске веса модели загружаются в том `embedding_model_cache`. При переходе с локальных эмбеддингов проиндексируйте корпус заново. Существующий индекс vLLM можно использовать повторно.
+
+### 7. Запуск без Docker в Windows
+
+Выполняйте команды в PowerShell из корня проекта. Используйте Python 3.11 и отдельные виртуальные окружения для LAIWS и Open WebUI.
+
+Для индексации и поиска нужен доступный сервер vLLM с моделью BGE-M3. По умолчанию приложение подключается к `http://127.0.0.1:8000/v1`. Для другого адреса задайте `DENSE_BASE_URL` в `.env`.
+
+Скопируйте `.env.example` в `.env`, если файла ещё нет. Заполните `BASE_URL`, `API_KEY` и `MAIN_MODEL` для вашего провайдера. Добавьте `QDRANT_PATH=.local/qdrant` в `.env`, чтобы LAIWS хранил индекс на диске без отдельного сервера Qdrant. Подготовьте CSV с колонками `content` и `metadata`, как в предыдущем разделе.
+
+Первое окно PowerShell для индексации и запуска LAIWS:
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r urusov/requirements.txt
+.\.venv\Scripts\python.exe -X utf8 -m urusov.db_creating
+.\.venv\Scripts\python.exe -X utf8 -m urusov.app
+```
+
+Второе окно PowerShell для Open WebUI:
+
+```powershell
+py -3.11 -m venv .local\webui-venv
+.\.local\webui-venv\Scripts\python.exe -m pip install open-webui==0.13.5
+$env:DATA_DIR = Join-Path $PWD '.local\webui-data'
+$env:ENABLE_OLLAMA_API = 'false'
+$env:OPENAI_API_BASE_URL = 'http://127.0.0.1:7860/v1'
+$env:OPENAI_API_KEY = 'urusov-internal'
+$env:DEFAULT_MODELS = 'urusov'
+$env:ENABLE_TITLE_GENERATION = 'false'
+$env:ENABLE_TAGS_GENERATION = 'false'
+$env:ENABLE_FOLLOW_UP_GENERATION = 'false'
+$env:ENABLE_RETRIEVAL_QUERY_GENERATION = 'false'
+$env:BYPASS_EMBEDDING_AND_RETRIEVAL = 'true'
+$env:RAG_SYSTEM_CONTEXT = 'true'
+$env:RAG_TEMPLATE = '{{CONTEXT}}'
+.\.local\webui-venv\Scripts\open-webui.exe serve --host 127.0.0.1 --port 8080
+```
+
+Откройте [Open WebUI](http://127.0.0.1:8080), создайте локальную учётную запись и выберите `urusov`. Держите оба окна открытыми. Остановите LAIWS через Ctrl+C перед повторной индексацией. Локальный индекс Qdrant допускает доступ из одного процесса за раз.

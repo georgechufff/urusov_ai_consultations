@@ -28,7 +28,7 @@ class Config:
         self.bm25_language = os.getenv("BM25_LANGUAGE", "russian")
         self.base_url = os.getenv("BASE_URL")
         self.api_key = os.getenv("API_KEY") or os.getenv("OPENAI_API_KEY")
-        self.qdrant_url = os.getenv("QDRANT_URL", "http://localhost:6333")
+        self.qdrant_url = os.getenv("QDRANT_URL") or "http://127.0.0.1:6333"
         self.qdrant_path = os.getenv("QDRANT_PATH")
         self.qdrant_api_key = os.getenv("QDRANT_API_KEY") or None
         self.collection = os.getenv("QDRANT_COLLECTION", "urusov_hybrid")
@@ -81,7 +81,11 @@ class Config:
         if self.qdrant_path:
             path = Path(self.qdrant_path).expanduser()
             return QdrantClient(path=str(self.app_dir.parent / path))
-        return QdrantClient(url=self.qdrant_url, api_key=self.qdrant_api_key)
+        return QdrantClient(
+            url=self.qdrant_url,
+            api_key=self.qdrant_api_key,
+            timeout=int(os.getenv("QDRANT_TIMEOUT") or "30"),
+        )
 
     @cached_property
     def chat_client(self):

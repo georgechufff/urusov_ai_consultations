@@ -5,6 +5,20 @@ services:
       - "127.0.0.1:6333:6333"
     volumes:
       - ./qdrant_data:/qdrant/storage
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -ec
+        - >-
+          exec 3<>/dev/tcp/127.0.0.1/6333;
+          printf 'GET /readyz HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3;
+          IFS= read -r status <&3;
+          [[ "$$status" == HTTP/*" 200 "* ]]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 30s
 
   urusov:
     image: georgechufff/urusov:latest
@@ -15,13 +29,14 @@ services:
     environment:
       DENSE_BASE_URL: http://embeddings:8000/v1
       DENSE_MODEL: BAAI/bge-m3
+      QDRANT_URL: http://qdrant:6333
       QDRANT_PATH: ""
       FASTEMBED_CACHE_PATH: /var/cache/fastembed
     env_file:
       - .env
     depends_on:
       qdrant:
-        condition: service_started
+        condition: service_healthy
       embeddings:
         condition: service_healthy
 

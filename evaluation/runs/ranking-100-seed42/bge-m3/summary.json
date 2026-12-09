@@ -1,0 +1,57 @@
+{
+  "requested": 100,
+  "processed": 100,
+  "scores": {
+    "context_recall": {
+      "n": 100,
+      "mean": 0.83
+    },
+    "context_precision": {
+      "n": 100,
+      "mean": 0.725277777740602
+    }
+  },
+  "by_category": {
+    "two_articles": {
+      "context_recall": {
+        "n": 16,
+        "mean": 0.9375
+      },
+      "context_precision": {
+        "n": 16,
+        "mean": 0.5659722221935475
+      }
+    },
+    "topic_lookup": {
+      "context_recall": {
+        "n": 61,
+        "mean": 0.9836065573770492
+      },
+      "context_precision": {
+        "n": 61,
+        "mean": 0.9121129325607391
+      }
+    },
+    "article_lookup": {
+      "context_recall": {
+        "n": 20,
+        "mean": 0.25
+      },
+      "context_precision": {
+        "n": 20,
+        "mean": 0.24166666664249997
+      }
+    },
+    "scenario": {
+      "context_recall": {
+        "n": 3,
+        "mean": 1.0
+      },
+      "context_precision": {
+        "n": 3,
+        "mean": 0.9999999999694444
+      }
+    }
+  },
+  "errors": {}
+}

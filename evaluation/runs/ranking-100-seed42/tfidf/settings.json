@@ -1,0 +1,7 @@
+{
+  "task": "retrieval",
+  "dataset_sha256": "60701b51efa36e4817036c18c7045c59b7a2f733b0f2d8a885e9df53e7155d3d",
+  "judge_model": "openai/gpt-4.1-mini",
+  "model": "BAAI/bge-m3",
+  "index": "urusov_hybrid_7f5dae9e9eeadc11_b4fc85fe8ad34157be8af1778de677d4"
+}

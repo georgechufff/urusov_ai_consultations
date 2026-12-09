@@ -1,0 +1,8 @@
+{
+  "collection": "urusov_hybrid_7f5dae9e9eeadc11_b4fc85fe8ad34157be8af1778de677d4",
+  "num_chunks": 16610,
+  "k": 4,
+  "gemini_seconds": 497.0680951460017,
+  "gemini_reused": false,
+  "gemini_collection": "ranking_gemini_3b99f1db1e41e1c2234a"
+}

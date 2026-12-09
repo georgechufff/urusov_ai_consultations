@@ -1,0 +1,50 @@
+{
+  "requested": 500,
+  "processed": 24,
+  "scores": {
+    "faithfulness": {
+      "n": 0,
+      "mean": null
+    },
+    "factual_correctness_f1": {
+      "n": 0,
+      "mean": null
+    }
+  },
+  "by_category": {
+    "article_lookup": {
+      "faithfulness": {
+        "n": 0,
+        "mean": null
+      },
+      "factual_correctness_f1": {
+        "n": 0,
+        "mean": null
+      }
+    },
+    "two_articles": {
+      "faithfulness": {
+        "n": 0,
+        "mean": null
+      },
+      "factual_correctness_f1": {
+        "n": 0,
+        "mean": null
+      }
+    },
+    "topic_lookup": {
+      "faithfulness": {
+        "n": 0,
+        "mean": null
+      },
+      "factual_correctness_f1": {
+        "n": 0,
+        "mean": null
+      }
+    }
+  },
+  "errors": {
+    "faithfulness: InstructorRetryException": 24,
+    "factual_correctness_f1: InstructorRetryException": 24
+  }
+}

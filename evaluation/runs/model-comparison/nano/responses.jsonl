@@ -1,0 +1,4 @@
+{"id": "generation-0001", "model": "openai/gpt-5-nano", "request_options": {"reasoning": {"effort": "minimal"}, "max_tokens": 2048}, "error": "HTTP 403"}
+{"id": "generation-0002", "model": "openai/gpt-5-nano", "request_options": {"reasoning": {"effort": "minimal"}, "max_tokens": 2048}, "error": "HTTP 403"}
+{"id": "generation-0001", "model": "openai/gpt-5-nano", "request_options": {"reasoning": {"effort": "minimal"}, "max_tokens": 2048}, "error": "HTTP 403"}
+{"id": "generation-0002", "model": "openai/gpt-5-nano", "request_options": {"reasoning": {"effort": "minimal"}, "max_tokens": 2048}, "error": "HTTP 403"}

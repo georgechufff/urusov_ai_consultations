@@ -1,0 +1,4 @@
+{"id": "generation-0001", "model": "google/gemini-3-flash-preview", "request_options": {"reasoning": {"effort": "minimal"}, "max_tokens": 2048}, "error": "HTTP 403"}
+{"id": "generation-0002", "model": "google/gemini-3-flash-preview", "request_options": {"reasoning": {"effort": "minimal"}, "max_tokens": 2048}, "error": "HTTP 403"}
+{"id": "generation-0001", "model": "google/gemini-3-flash-preview", "request_options": {"reasoning": {"effort": "minimal"}, "max_tokens": 2048}, "error": "HTTP 403"}
+{"id": "generation-0002", "model": "google/gemini-3-flash-preview", "request_options": {"reasoning": {"effort": "minimal"}, "max_tokens": 2048}, "error": "HTTP 403"}

@@ -1,0 +1,60 @@
+{
+  "requested": 100,
+  "processed": 71,
+  "scores": {
+    "context_recall": {
+      "n": 59,
+      "mean": 0.9745762711864406
+    },
+    "context_precision": {
+      "n": 59,
+      "mean": 0.879001883194099
+    }
+  },
+  "by_category": {
+    "two_articles": {
+      "context_recall": {
+        "n": 11,
+        "mean": 0.9545454545454546
+      },
+      "context_precision": {
+        "n": 11,
+        "mean": 0.6919191918874158
+      }
+    },
+    "topic_lookup": {
+      "context_recall": {
+        "n": 36,
+        "mean": 1.0
+      },
+      "context_precision": {
+        "n": 36,
+        "mean": 0.9421296295858408
+      }
+    },
+    "article_lookup": {
+      "context_recall": {
+        "n": 11,
+        "mean": 0.9090909090909091
+      },
+      "context_precision": {
+        "n": 11,
+        "mean": 0.8484848484204547
+      }
+    },
+    "scenario": {
+      "context_recall": {
+        "n": 1,
+        "mean": 1.0
+      },
+      "context_precision": {
+        "n": 1,
+        "mean": 0.999999999975
+      }
+    }
+  },
+  "errors": {
+    "context_precision: InstructorRetryException (HTTP 403)": 12,
+    "context_recall: InstructorRetryException (HTTP 403)": 12
+  }
+}

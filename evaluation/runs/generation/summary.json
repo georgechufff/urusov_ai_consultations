@@ -1,0 +1,39 @@
+{
+  "requested": 5,
+  "processed": 5,
+  "scores": {
+    "faithfulness": {
+      "n": 4,
+      "mean": 0.6416666666666666
+    },
+    "factual_correctness_f1": {
+      "n": 5,
+      "mean": 0.724
+    }
+  },
+  "by_category": {
+    "article_lookup": {
+      "faithfulness": {
+        "n": 4,
+        "mean": 0.6416666666666666
+      },
+      "factual_correctness_f1": {
+        "n": 4,
+        "mean": 0.7374999999999999
+      }
+    },
+    "two_articles": {
+      "faithfulness": {
+        "n": 0,
+        "mean": null
+      },
+      "factual_correctness_f1": {
+        "n": 1,
+        "mean": 0.67
+      }
+    }
+  },
+  "errors": {
+    "faithfulness: InstructorRetryException": 1
+  }
+}

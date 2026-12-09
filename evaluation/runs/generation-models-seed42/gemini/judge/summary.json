@@ -1,0 +1,57 @@
+{
+  "requested": 100,
+  "processed": 100,
+  "scores": {
+    "faithfulness": {
+      "n": 100,
+      "mean": 0.7262310467310468
+    },
+    "factual_correctness_f1": {
+      "n": 100,
+      "mean": 0.5947
+    }
+  },
+  "by_category": {
+    "article_lookup": {
+      "faithfulness": {
+        "n": 21,
+        "mean": 0.7130110630110631
+      },
+      "factual_correctness_f1": {
+        "n": 21,
+        "mean": 0.6390476190476191
+      }
+    },
+    "two_articles": {
+      "faithfulness": {
+        "n": 16,
+        "mean": 0.8830757783882784
+      },
+      "factual_correctness_f1": {
+        "n": 16,
+        "mean": 0.800625
+      }
+    },
+    "topic_lookup": {
+      "faithfulness": {
+        "n": 60,
+        "mean": 0.6940943315943316
+      },
+      "factual_correctness_f1": {
+        "n": 60,
+        "mean": 0.5398333333333334
+      }
+    },
+    "scenario": {
+      "faithfulness": {
+        "n": 3,
+        "mean": 0.625
+      },
+      "factual_correctness_f1": {
+        "n": 3,
+        "mean": 0.2833333333333333
+      }
+    }
+  },
+  "errors": {}
+}

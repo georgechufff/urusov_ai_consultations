@@ -1,0 +1,59 @@
+{
+  "requested": 100,
+  "processed": 100,
+  "scores": {
+    "faithfulness": {
+      "n": 100,
+      "mean": 0.646824023075144
+    },
+    "factual_correctness_f1": {
+      "n": 99,
+      "mean": 0.49616161616161614
+    }
+  },
+  "by_category": {
+    "article_lookup": {
+      "faithfulness": {
+        "n": 21,
+        "mean": 0.6301183639529504
+      },
+      "factual_correctness_f1": {
+        "n": 21,
+        "mean": 0.5204761904761904
+      }
+    },
+    "two_articles": {
+      "faithfulness": {
+        "n": 16,
+        "mean": 0.6409106839918122
+      },
+      "factual_correctness_f1": {
+        "n": 16,
+        "mean": 0.63625
+      }
+    },
+    "topic_lookup": {
+      "faithfulness": {
+        "n": 60,
+        "mean": 0.6588113175661129
+      },
+      "factual_correctness_f1": {
+        "n": 59,
+        "mean": 0.4594915254237288
+      }
+    },
+    "scenario": {
+      "faithfulness": {
+        "n": 3,
+        "mean": 0.5555555555555555
+      },
+      "factual_correctness_f1": {
+        "n": 3,
+        "mean": 0.3
+      }
+    }
+  },
+  "errors": {
+    "factual_correctness_f1: InstructorRetryException": 1
+  }
+}

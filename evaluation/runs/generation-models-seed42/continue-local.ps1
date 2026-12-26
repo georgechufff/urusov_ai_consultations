@@ -31,14 +31,14 @@ function Wait-Model($Container, $Model, $Port) {
 }
 
 foreach ($candidate in @(
-    @{ Slug='qwen15'; Model='Qwen/Qwen2.5-1.5B-Instruct'; Container='laiws-eval-qwen15' },
-    @{ Slug='qwen4'; Model='Qwen/Qwen3-4B-Instruct-2507'; Container='laiws-eval-qwen4' }
+    @{ Slug='qwen15'; Model='Qwen/Qwen2.5-1.5B-Instruct'; Container='urusov-eval-qwen15' },
+    @{ Slug='qwen4'; Model='Qwen/Qwen3-4B-Instruct-2507'; Container='urusov-eval-qwen4' }
 )) {
     if ($candidate.Slug -eq 'qwen4') {
-        $status = & $docker --context desktop-linux wait laiws-eval-qwen4-weights
+        $status = & $docker --context desktop-linux wait urusov-eval-qwen4-weights
         if ($LASTEXITCODE -ne 0 -or $status -ne '0') { throw 'Qwen3-4B download failed' }
         & $docker --context desktop-linux run -d --name $candidate.Container --gpus all `
-            -p '127.0.0.1:8011:8000' -v 'laiws-eval-hf:/root/.cache/huggingface' `
+            -p '127.0.0.1:8011:8000' -v 'urusov-eval-hf:/root/.cache/huggingface' `
             vllm/vllm-openai:v0.20.0 --model $candidate.Model --max-model-len 8192 `
             --gpu-memory-utilization 0.73 --enforce-eager
         if ($LASTEXITCODE -ne 0) { throw 'Qwen3-4B container start failed' }

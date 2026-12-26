@@ -1,4 +1,4 @@
-﻿name: Urusov checks
+name: Urusov checks
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -11,7 +11,7 @@ jobs:
         with:
           python-version: "3.11"
       - run: python -m unittest discover -s assessment
-      - run: python assessment/check.py
+      - run: python -m compileall -q evaluation/scripts
       - run: docker build -t urusov:test urusov
       - name: Start isolated API and verify model list
         run: |

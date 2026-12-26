@@ -2,6 +2,20 @@ qdrant_data
 /.local/
 /.webui_secret_key
 
+# Local evaluation inputs, raw runs and pre-migration scripts
+/evaluation/runs/
+/evaluation/*.jsonl
+/evaluation/*.tsv
+/evaluation/build_dataset.py
+/evaluation/collect_generation.py
+/evaluation/collect_ranking.py
+/evaluation/collect_retrieval.py
+/evaluation/generation_report.py
+/evaluation/ranking_backend.py
+/evaluation/ranking_report.py
+/evaluation/run_evaluation.py
+/urusov/db_creating/all_legal_documents*.csv
+
 # Created by https://www.toptal.com/developers/gitignore/api/python,windows,linux,git
 # Edit at https://www.toptal.com/developers/gitignore?templates=python,windows,linux,git
 

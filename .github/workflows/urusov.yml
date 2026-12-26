@@ -1,0 +1,27 @@
+name: Urusov checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m unittest discover -s assessment
+      - run: python -m compileall -q evaluation/scripts
+      - run: docker build -t urusov:test urusov
+      - name: Start isolated API and verify model list
+        run: |
+          docker run -d --name smoke --network none urusov:test
+          trap 'docker rm -f smoke' EXIT
+          for i in {1..30}; do
+            if docker exec smoke python -c 'import json,urllib.request as u; assert json.load(u.urlopen("http://localhost:7860/v1/models", timeout=2))["data"][0]["id"] == "urusov"'; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs smoke
+          exit 1
